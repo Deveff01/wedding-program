@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+<!-- ============================================================= -->
+<!-- PAGE META  (safe to edit the text between the quotes)         -->
+<!-- ============================================================= -->
+<title>Francis &amp; Sheila — Wedding Program</title>
+<meta name="description" content="Join us as Francis & Sheila celebrate their wedding on Friday, 31.07.26 at St. Stephen's Roman Catholic Church, Darkuman, Accra. See the full order of the day." />
+<meta name="theme-color" content="#4A1D42" />
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Francis & Sheila — Wedding Program" />
+<meta property="og:description" content="Friday, 31.07.26 · St. Stephen's Roman Catholic Church, Darkuman, Accra. The full order of the day." />
+<!-- EDIT: replace og:image with a hosted 1200x630 crop of the invite/hero once deployed -->
+<meta property="og:image" content="og-image.jpg" />
+<meta property="og:image:alt" content="Francis & Sheila wedding invitation" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Favicon: inline gold "F&S" monogram (no extra file needed) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234A1D42'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-style='italic' fill='%23C9A24B' text-anchor='middle'%3EF%26amp;S%3C/text%3E%3C/svg%3E" />
+
+<!-- Google Fonts (font-display: swap via &display=swap) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@600&family=EB+Garamond:ital,wght@0,400;1,400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+<style>
+/* =============================================================
+   COLOR PALETTE  (from the invitation)
+   ============================================================= */
+:root{
+  --gold:#C9A24B;
+  --gold-light:#E4C97A;
+  --plum:#4A1D42;
+  --plum-deep:#3A1533;
+  --rose-burgundy:#8B3A5C;
+  --rose-mauve:#B97B93;
+  --rose-blush:#E8B8C4;
+  --sage:#8A9878;
+  --dusty-blue-leaf:#C9D6D3;
+  --cream-bg:#FFFDF9;
+  --ivory-card:#FFFFFF;
+
+  --maxw:520px;
+  --script:'Great Vibes', cursive;
+  --serif:'EB Garamond', Georgia, serif;
+  --serif-display:'Cormorant Garamond', Georgia, serif;
+  --numerals:'Playfair Display', Georgia, serif;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--cream-bg);
+  color:var(--plum);
+  font-family:var(--serif);
+  font-size:1.05rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ---------- Shared building blocks ---------- */
+.wrap{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 22px;
+  position:relative;
+  z-index:2;
+}
+
+/* Gold script text with foil sheen */
+.script{
+  font-family:var(--script);
+  color:var(--gold);
+  background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 60%,#b08a34 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 1px rgba(201,162,75,.18);
+  line-height:1.05;
+}
+
+/* Small-caps label, matching the invite */
+.label{
+  font-family:var(--serif-display);
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--plum);
+}
+
+/* Thin gold hairline rule motif */
+/* Divider that reuses the gold rule + tiny diamond */
+.divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:34px auto;
+  max-width:70%;
+  color:var(--gold);
+}
+.divider::before,.divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.divider span{font-size:.7rem;transform:rotate(45deg);opacity:.85;}
+
+/* Fade-in-on-scroll — soft rise with a subtle de-blur, like ink settling */
+.reveal{
+  opacity:0;
+  transform:translateY(30px) scale(.985);
+  filter:blur(6px);
+  transition:
+    opacity 1.15s cubic-bezier(.22,1,.36,1),
+    transform 1.15s cubic-bezier(.22,1,.36,1),
+    filter 1.15s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--stagger,0ms);
+  will-change:opacity,transform,filter;
+}
+.reveal.in{opacity:1;transform:none;filter:none;}
+
+/* =============================================================
+   INVITATION OPENING OVERLAY (gatefold card + wax seal)
+   ============================================================= */
+body.noscroll{overflow:hidden;height:100dvh;}
+
+.invite-overlay{
+  position:fixed;inset:0;z-index:50;
+  perspective:1600px;
+  perspective-origin:50% 45%;
+}
+.invite-overlay .door{
+  position:absolute;top:0;bottom:0;width:50.15%;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #fffef9 0%, #fdf8ee 55%, #f7efdd 100%);
+  box-shadow:inset 0 0 60px rgba(201,162,75,.10);
+  transition:transform 1.6s cubic-bezier(.72,.01,.2,1);
+  backface-visibility:hidden;
+}
+.invite-overlay .door.left{left:0;transform-origin:left center;border-right:1px solid rgba(201,162,75,.35);}
+.invite-overlay .door.right{right:0;transform-origin:right center;border-left:1px solid rgba(201,162,75,.35);}
+/* inner gold hairline frame on each panel */
+.invite-overlay .door::after{
+  content:"";position:absolute;inset:18px;
+  border:1px solid rgba(201,162,75,.45);
+  pointer-events:none;
+}
+.invite-overlay .door.left::after{border-right:none;}
+.invite-overlay .door.right::after{border-left:none;}
+
+/* Center content: names, seal, hint */
+.invite-center{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;text-align:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .6s ease,transform .6s ease;
+}
+.invite-center .inv-names{font-family:var(--script);font-size:clamp(2.6rem,12vw,3.6rem);}
+.invite-center .inv-sub{
+  font-family:var(--serif-display);
+  text-transform:uppercase;letter-spacing:.26em;font-size:.72rem;
+  color:var(--plum);opacity:.75;
+}
+
+/* Wax seal */
+.seal{
+  width:96px;height:96px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 34% 30%, #6d3260 0%, var(--plum) 45%, var(--plum-deep) 100%);
+  box-shadow:
+    0 10px 30px rgba(58,21,51,.35),
+    inset 0 2px 6px rgba(255,255,255,.25),
+    inset 0 -4px 10px rgba(0,0,0,.3),
+    0 0 0 6px rgba(201,162,75,.18);
+  animation:seal-breathe 2.6s ease-in-out infinite;
+}
+.seal span{
+  font-family:var(--script);
+  font-size:2rem;
+  color:var(--gold-light);
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+@keyframes seal-breathe{
+  0%,100%{transform:scale(1);box-shadow:0 10px 30px rgba(58,21,51,.35),inset 0 2px 6px rgba(255,255,255,.25),inset 0 -4px 10px rgba(0,0,0,.3),0 0 0 6px rgba(201,162,75,.18);}
+  50%{transform:scale(1.045);box-shadow:0 14px 36px rgba(58,21,51,.4),inset 0 2px 6px rgba(255,255,255,.25),inset 0 -4px 10px rgba(0,0,0,.3),0 0 0 12px rgba(201,162,75,.07);}
+}
+
+/* Opening sequence */
+.invite-overlay.open .invite-center{opacity:0;transform:scale(1.25);pointer-events:none;}
+.invite-overlay.open .door.left{transform:rotateY(-108deg);}
+.invite-overlay.open .door.right{transform:rotateY(108deg);}
+.invite-overlay.open{pointer-events:none;}
+.invite-overlay.gone{display:none;}
+
+/* Content curtain: page gently rises once doors open */
+main,.footer{opacity:0;transform:translateY(14px);transition:opacity 1.2s ease .55s,transform 1.2s cubic-bezier(.22,1,.36,1) .55s;}
+body.opened main,body.opened .footer{opacity:1;transform:none;}
+
+/* Gold glow pulse when jumping to the current event */
+@keyframes now-flash{
+  0%{box-shadow:0 6px 22px rgba(74,29,66,.08),0 0 0 0 rgba(201,162,75,.55);}
+  60%{box-shadow:0 6px 22px rgba(74,29,66,.08),0 0 0 14px rgba(201,162,75,0);}
+  100%{box-shadow:0 6px 22px rgba(74,29,66,.08),0 0 0 0 rgba(201,162,75,0);}
+}
+.event.flash{animation:now-flash 1.1s ease-out 2;}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;filter:none;transition:none;}
+  html{scroll-behavior:auto;}
+  .invite-overlay{display:none;}
+  main,.footer{opacity:1;transform:none;transition:none;}
+  .seal{animation:none;}
+}
+
+/* Watercolor floral band (real PNG from the invitation).
+   multiply-blend melts the image's white background into the cream page */
+.floral-band{
+  display:block;
+  width:100%;
+  max-width:460px;
+  height:auto;
+  margin:0 auto;
+  mix-blend-mode:multiply;
+  -webkit-user-select:none;user-select:none;
+  pointer-events:none;
+}
+.divider-floral{margin:30px auto 6px;max-width:320px;opacity:.9;}
+.footer .floral-band{max-width:440px;margin-bottom:12px;}
+.invite-copy{
+  font-family:var(--serif);
+  color:var(--plum);
+  max-width:340px;
+  margin:14px auto 8px;
+  font-size:1.05rem;
+  font-style:italic;
+}
+
+.maplink{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:16px;
+  padding:10px 20px;
+  border:1px solid var(--gold);
+  border-radius:40px;
+  color:var(--plum);
+  background:linear-gradient(180deg,#fff,#fff7ea);
+  font-family:var(--serif-display);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:.72rem;
+  text-decoration:none;
+  box-shadow:0 3px 12px rgba(201,162,75,.18);
+}
+.maplink svg{color:var(--gold);}
+.maplink:active{transform:scale(.97);}
+
+/* =============================================================
+   PROGRAM / ORDER OF THE DAY
+   ============================================================= */
+.section-title{
+  text-align:center;
+  margin:8px 0 4px;
+}
+.section-title .kicker{display:block;margin-bottom:6px;}
+.section-title .script{font-size:clamp(2.4rem,11vw,3.2rem);}
+
+.program{list-style:none;margin:18px 0 0;padding:0;}
+.event{
+  position:relative;
+  display:grid;
+  grid-template-columns:76px 1fr;
+  gap:14px;
+  padding:16px 14px;
+  border-radius:14px;
+  transition:background .4s ease, box-shadow .4s ease;
+}
+.event + .event{margin-top:2px;}
+.event .etime{
+  font-family:var(--numerals);
+  font-weight:700;
+  color:var(--gold);
+  font-size:1.02rem;
+  line-height:1.3;
+  padding-top:2px;
+  text-align:right;
+  white-space:nowrap;
+}
+.event .ebody{border-left:1px solid rgba(201,162,75,.4);padding-left:16px;}
+.event .etitle{
+  font-family:var(--serif-display);
+  font-weight:600;
+  color:var(--plum);
+  font-size:1.18rem;
+  line-height:1.3;
+}
+.event .enote{
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--rose-burgundy);
+  font-size:.95rem;
+  margin-top:2px;
+}
+
+/* Currently-happening highlight */
+.event.now{
+  background:linear-gradient(180deg,#fff,#fff7ee);
+  box-shadow:0 6px 22px rgba(74,29,66,.08);
+}
+.event.now .ebody{border-left-color:var(--gold);}
+.event.now::before{
+  content:"NOW";
+  position:absolute;
+  top:-9px;left:14px;
+  background:var(--gold);
+  color:#fff;
+  font-family:var(--serif-display);
+  font-weight:700;
+  letter-spacing:.15em;
+  font-size:.6rem;
+  padding:3px 9px;
+  border-radius:20px;
+  box-shadow:0 2px 6px rgba(201,162,75,.4);
+}
+.event.past{opacity:.5;}
+
+/* =============================================================
+   ORDER OF PHOTOGRAPHY
+   ============================================================= */
+.photos{list-style:none;margin:18px 0 0;padding:0;counter-reset:shot;}
+.shot{
+  display:grid;
+  grid-template-columns:44px 1fr;
+  gap:14px;
+  align-items:center;
+  padding:14px 14px;
+  border-radius:14px;
+  background:var(--ivory-card);
+  border:1px solid rgba(201,162,75,.22);
+  box-shadow:0 3px 12px rgba(74,29,66,.04);
+}
+.shot + .shot{margin-top:10px;}
+.shot::before{
+  counter-increment:shot;
+  content:counter(shot);
+  font-family:var(--numerals);
+  font-weight:700;
+  font-size:1.1rem;
+  color:var(--gold);
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(201,162,75,.5);
+  border-radius:50%;
+  background:linear-gradient(180deg,#fff,#fff7ea);
+}
+.shot .stitle{
+  font-family:var(--serif-display);
+  font-weight:600;
+  color:var(--plum);
+  font-size:1.06rem;
+  line-height:1.35;
+}
+
+/* =============================================================
+   FOOTER
+   ============================================================= */
+.footer{
+  position:relative;
+  text-align:center;
+  margin-top:20px;
+  padding:40px 0 60px;
+  overflow:hidden;
+}
+.footer .flourish{width:210px;max-width:72%;margin:0 auto 14px;display:block;opacity:.95;}
+.footer .signoff{font-family:var(--script);font-size:clamp(2.4rem,12vw,3.2rem);color:var(--gold);}
+.footer .thanks{font-family:var(--serif-display);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--plum);margin-top:6px;}
+
+/* Soft floral watermark behind sections */
+.bloom{
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  opacity:.16;
+}
+.bloom.tl{top:-30px;left:-60px;width:220px;transform:rotate(-8deg);}
+.bloom.br{bottom:-30px;right:-70px;width:240px;transform:scaleX(-1) rotate(-6deg);}
+
+/* =============================================================
+   Sticky "jump to now" pill
+   ============================================================= */
+.jump{
+  position:fixed;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%) translateY(140%);
+  z-index:20;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--plum);
+  color:var(--cream-bg);
+  font-family:var(--serif-display);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.72rem;
+  font-weight:600;
+  padding:11px 18px;
+  border:1px solid var(--gold);
+  border-radius:40px;
+  box-shadow:0 8px 26px rgba(58,21,51,.35);
+  cursor:pointer;
+  opacity:0;
+  transition:transform .45s ease,opacity .45s ease;
+}
+.jump.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.jump .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 0 rgba(201,162,75,.6);
+  animation:pulse 1.8s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(201,162,75,.55);}
+  70%{box-shadow:0 0 0 8px rgba(201,162,75,0);}
+  100%{box-shadow:0 0 0 0 rgba(201,162,75,0);}
+}
+</style>
+</head>
+
+<body class="noscroll">
+
+<!-- ======================= INVITATION OPENING ======================= -->
+<div class="invite-overlay" id="inviteOverlay" role="button" tabindex="0" aria-label="Open the wedding program">
+  <div class="door left"></div>
+  <div class="door right"></div>
+  <div class="invite-center" id="inviteCenter">
+    <div class="inv-names script">Francis &amp; Sheila</div>
+    <div class="seal" aria-hidden="true"><span>F&amp;S</span></div>
+    <div class="inv-sub">Tap the seal to open</div>
+  </div>
+</div>
+
+<main>
+  <!-- ======================= ORDER OF THE DAY ======================= -->
+  <section class="wrap" id="program" aria-labelledby="program-heading" style="padding-top:40px;">
+    <div class="section-title reveal">
+      <span class="label kicker">Today's Order of Events</span>
+      <div class="script" id="program-heading">Order of the Day</div>
+    </div>
+
+    <!-- Program items are injected from the CONFIG array in the script below.
+         To edit the run-of-show, scroll to the "EDIT" section in <script>. -->
+    <ol class="program" id="program-list"></ol>
+  </section>
+
+  <!-- ======================= ORDER OF PHOTOGRAPHY ======================= -->
+  <section class="wrap" id="photography" aria-labelledby="photo-heading">
+    <picture>
+      <source srcset="assets/floral.webp" type="image/webp" />
+      <img class="floral-band divider-floral reveal" src="assets/floral.png" alt="" width="920" height="398" loading="lazy" decoding="async" />
+    </picture>
+
+    <div class="section-title reveal">
+      <span class="label kicker">After the Ceremony</span>
+      <div class="script" id="photo-heading">Order of Photography</div>
+    </div>
+
+    <p class="invite-copy reveal" style="max-width:380px;">Kindly stay close by if you are called for a photo &mdash; we would love a picture with you!</p>
+
+    <!-- Photography order is injected from CONFIG.photography below. -->
+    <ol class="photos" id="photo-list"></ol>
+  </section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer">
+  <div class="wrap reveal">
+    <picture>
+      <source srcset="assets/floral.webp" type="image/webp" />
+      <img class="floral-band" src="assets/floral.png" alt="" width="920" height="398" loading="lazy" decoding="async" />
+    </picture>
+    <div class="signoff script">With love,<br/>Francis &amp; Sheila</div>
+    <p class="thanks">Thank you for celebrating with us</p>
+
+    <!-- EDIT: replace the query with a Google Maps share link if you have the exact pin -->
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Stephen's+Roman+Catholic+Church+Darkuman+Accra" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      View on Google Maps
+    </a>
+  </div>
+</footer>
+
+<!-- Sticky "jump to current event" pill -->
+<button class="jump" id="jumpNow" type="button" aria-label="Jump to what's happening now">
+  <span class="dot"></span> Happening now
+</button>
+
+<script>
+/* =================================================================
+   ★★★  EDIT HERE  ★★★
+   Non-technical? You only need to change things in this CONFIG
+   block: the couple's day, the program timings, and the guest
+   notes. Nothing below CONFIG needs to be touched.
+
+   TIME FORMAT for "now" highlighting: use 24-hour "HH:MM"
+   in the `t24` field. The "time" field is what guests SEE.
+   ================================================================= */
+const CONFIG = {
+  // The wedding date, used so the "Happening now" highlight only
+  // activates on the actual day. Format: YYYY-MM-DD
+  weddingDate: "2026-07-31",
+
+  // EDIT: the run-of-show. Add/remove/reorder freely.
+  program: [
+    { t24:"12:00", time:"12:00 PM", title:"Guest Arrival & Seating",     note:"Please be seated before the Mass begins" },
+    { t24:"12:30", time:"12:30 PM", title:"Wedding Mass Begins",         note:"St. Stephen's Roman Catholic Church" },
+    { t24:"13:45", time:"1:45 PM",  title:"Exchange of Vows & Rings",    note:"" },
+    { t24:"14:15", time:"2:15 PM",  title:"Recessional & Photos",        note:"On the church steps" },
+    { t24:"15:00", time:"3:00 PM",  title:"Cocktail Reception",          note:"Just outside the church \u2014 drinks & light bites" },
+    { t24:"15:45", time:"3:45 PM",  title:"Speeches & Toasts",           note:"" },
+    { t24:"16:15", time:"4:15 PM",  title:"Cutting of the Cake",         note:"" }
+  ],
+
+  // EDIT: the order of photography after the ceremony.
+  photography: [
+    "Couple with Officiating Priests & Altar Servers",
+    "Couple with Groom's Parents",
+    "Couple with Groom's Immediate Family (Parents + Siblings)",
+    "Couple with Bride's Parents",
+    "Couple with Bride's Immediate Family (Parents + Siblings)",
+    "Couple with Both Sets of Parents & Extended Family",
+    "Couple with Full Bridal Party (Bridesmaids, Groomsmen)",
+    "Couple with Groom's Colleagues (DevOps Africa Team)",
+    "Couple with Bride's Colleagues (MTN Ghana)",
+    "Couple with Church Choir / Guilds / Special VIPs & Dignitaries"
+  ]
+};
+/* =================  END OF EDITABLE SECTION  ================= */
+
+
+/* ---------- Render program ---------- */
+(function render(){
+  const list = document.getElementById('program-list');
+  list.innerHTML = CONFIG.program.map(function(e){
+    return '<li class="event reveal" data-t="'+e.t24+'">'
+         +   '<div class="etime">'+e.time+'</div>'
+         +   '<div class="ebody">'
+         +     '<div class="etitle">'+e.title+'</div>'
+         +     (e.note ? '<div class="enote">'+e.note+'</div>' : '')
+         +   '</div>'
+         + '</li>';
+  }).join('');
+
+  const photos = document.getElementById('photo-list');
+  photos.innerHTML = CONFIG.photography.map(function(p){
+    return '<li class="shot reveal"><div class="stitle">'+p+'</div></li>';
+  }).join('');
+})();
+
+
+/* ---------- Fade-in on scroll (staggered) ---------- */
+function initReveal(){
+  const items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('in');});
+    return;
+  }
+  const io = new IntersectionObserver(function(entries){
+    // Stagger items that enter the viewport together, like dealt cards
+    let i = 0;
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.style.setProperty('--stagger', (i++ * 110) + 'ms');
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold:0.12, rootMargin:"0px 0px -8% 0px" });
+  items.forEach(function(el){ io.observe(el); });
+}
+
+
+/* ---------- Invitation opening ---------- */
+(function inviteOpening(){
+  const overlay = document.getElementById('inviteOverlay');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function open(){
+    if(document.body.classList.contains('opened')) return;
+    overlay.classList.add('open');
+    document.body.classList.add('opened');
+    document.body.classList.remove('noscroll');
+    initReveal();
+    // Remove the overlay from the tree once the doors finish swinging
+    setTimeout(function(){ overlay.classList.add('gone'); }, 1700);
+  }
+
+  if(reduced){
+    // Overlay is hidden by CSS; show content immediately
+    document.body.classList.add('opened');
+    document.body.classList.remove('noscroll');
+    initReveal();
+    return;
+  }
+
+  overlay.addEventListener('click', open);
+  overlay.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); }
+  });
+})();
+
+
+/* ---------- "Happening now" highlight + jump pill ---------- */
+(function nowHighlight(){
+  const events = Array.prototype.slice.call(document.querySelectorAll('.event'));
+  const jump   = document.getElementById('jumpNow');
+  if(!events.length) return;
+
+  function minutes(t){ const p=t.split(':'); return (+p[0])*60 + (+p[1]); }
+
+  function update(){
+    const now = new Date();
+    const isWeddingDay =
+      now.getFullYear() + '-' +
+      String(now.getMonth()+1).padStart(2,'0') + '-' +
+      String(now.getDate()).padStart(2,'0') === CONFIG.weddingDate;
+
+    // Clear previous states
+    events.forEach(function(el){ el.classList.remove('now','past'); });
+
+    if(!isWeddingDay){ jump.classList.remove('show'); return; }
+
+    const cur = now.getHours()*60 + now.getMinutes();
+    let activeIndex = -1;
+
+    for(let i=0;i<events.length;i++){
+      const start = minutes(events[i].dataset.t);
+      const end = (i+1 < events.length) ? minutes(events[i+1].dataset.t) : 24*60;
+      if(cur >= start && cur < end){ activeIndex = i; break; }
+      if(cur >= end){ events[i].classList.add('past'); }
+    }
+
+    if(activeIndex >= 0){
+      events[activeIndex].classList.add('now');
+      events[activeIndex].setAttribute('id','now-event');
+      jump.classList.add('show');
+    } else {
+      jump.classList.remove('show');
+    }
+  }
+
+  /* Premium eased scroll to the current event, ending in a gold glow */
+  function glideTo(el){
+    const rect = el.getBoundingClientRect();
+    const targetY = rect.top + window.scrollY - (window.innerHeight - rect.height)/2;
+    const startY = window.scrollY;
+    const dist = targetY - startY;
+    if(Math.abs(dist) < 2){ flash(el); return; }
+    const dur = Math.min(1600, 600 + Math.abs(dist)*0.45);
+    const ease = function(t){ return t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; };
+    let t0 = null;
+    requestAnimationFrame(function step(ts){
+      if(t0 === null) t0 = ts;
+      const p = Math.min(1, (ts - t0)/dur);
+      window.scrollTo(0, startY + dist*ease(p));
+      if(p < 1) requestAnimationFrame(step);
+      else flash(el);
+    });
+  }
+  function flash(el){
+    el.classList.remove('flash');
+    void el.offsetWidth; // restart the animation if re-triggered
+    el.classList.add('flash');
+  }
+
+  document.getElementById('jumpNow').addEventListener('click', function(){
+    const el = document.getElementById('now-event');
+    if(el){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        el.scrollIntoView({ block:'center' });
+      } else {
+        glideTo(el);
+      }
+    }
+  });
+
+  update();
+  setInterval(update, 60*1000); // re-check every minute
+})();
+</script>
+</body>
+</html>
