@@ -339,6 +339,54 @@ body.opened main,body.opened .footer{opacity:1;transform:none;}
 .event.past{opacity:.5;}
 
 /* =============================================================
+   ORDER OF MASS
+   ============================================================= */
+.celebrants{text-align:center;margin:22px 0 8px;}
+.celebrants .role{
+  font-family:var(--serif-display);
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  font-size:.7rem;
+  font-weight:600;
+  color:var(--gold);
+  margin:16px 0 4px;
+}
+.celebrants .cname{
+  font-family:var(--serif-display);
+  font-size:1.14rem;
+  font-weight:600;
+  color:var(--plum);
+  line-height:1.55;
+}
+
+.mass-list{
+  list-style:none;
+  margin:22px 0 0;
+  padding:0;
+  counter-reset:mass;
+}
+.mass-list li{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  padding:10px 8px;
+  font-family:var(--serif-display);
+  font-weight:600;
+  font-size:1.06rem;
+  color:var(--plum);
+}
+.mass-list li + li{border-top:1px solid rgba(201,162,75,.18);}
+.mass-list li::before{
+  counter-increment:mass;
+  content:counter(mass,decimal-leading-zero);
+  font-family:var(--numerals);
+  font-weight:700;
+  font-size:.78rem;
+  color:var(--gold);
+  min-width:28px;
+}
+
+/* =============================================================
    ORDER OF PHOTOGRAPHY
    ============================================================= */
 .photos{list-style:none;margin:18px 0 0;padding:0;counter-reset:shot;}
@@ -467,6 +515,20 @@ body.opened main,body.opened .footer{opacity:1;transform:none;}
     <ol class="program" id="program-list"></ol>
   </section>
 
+  <!-- ======================= ORDER OF MASS ======================= -->
+  <section class="wrap" id="mass" aria-labelledby="mass-heading">
+    <div class="divider" aria-hidden="true"><span>&#9670;</span></div>
+
+    <div class="section-title reveal">
+      <span class="label kicker">During the Wedding Mass</span>
+      <div class="script" id="mass-heading">Order of Mass</div>
+    </div>
+
+    <!-- Celebrants and the mass lineup are injected from CONFIG.mass below. -->
+    <div class="celebrants reveal" id="celebrants"></div>
+    <ol class="mass-list" id="mass-list"></ol>
+  </section>
+
   <!-- ======================= ORDER OF PHOTOGRAPHY ======================= -->
   <section class="wrap" id="photography" aria-labelledby="photo-heading">
     <picture>
@@ -530,11 +592,43 @@ const CONFIG = {
     { t24:"12:00", time:"12:00 PM", title:"Guest Arrival & Seating",     note:"Please be seated before the Mass begins" },
     { t24:"12:30", time:"12:30 PM", title:"Wedding Mass Begins",         note:"St. Stephen's Roman Catholic Church" },
     { t24:"13:45", time:"1:45 PM",  title:"Exchange of Vows & Rings",    note:"" },
-    { t24:"14:15", time:"2:15 PM",  title:"Recessional & Photos",        note:"On the church steps" },
+    { t24:"14:15", time:"2:15 PM",  title:"Recessional & Photos",        note:"Around the church" },
     { t24:"15:00", time:"3:00 PM",  title:"Cocktail Reception",          note:"Just outside the church \u2014 drinks & light bites" },
     { t24:"15:45", time:"3:45 PM",  title:"Speeches & Toasts",           note:"" },
     { t24:"16:15", time:"4:15 PM",  title:"Cutting of the Cake",         note:"" }
   ],
+
+  // EDIT: the order of mass — celebrants and the liturgy lineup.
+  mass: {
+    priests: [
+      "Rev. Father Rapheal Bonti",
+      "Father Micheal Owusu Ofori",
+      "Father Charles Fiffi Ackon"
+    ],
+    choir: "Marian Voices",
+    organist: "Mr Binah",
+    order: [
+      "Entrance Hymn",
+      "Bridal March",
+      "Opening Prayer",
+      "Gloria",
+      "1st Reading",
+      "Responsorial Psalm",
+      "Gospel",
+      "Homily",
+      "Exchange of Vows",
+      "Bidding Prayers",
+      "Offering",
+      "Offertory",
+      "Incensation",
+      "Communion Rites",
+      "Agnus Dei",
+      "Communion",
+      "2nd Collection",
+      "Signing of Marriage Certificate",
+      "Benediction"
+    ]
+  },
 
   // EDIT: the order of photography after the ceremony.
   photography: [
@@ -564,6 +658,18 @@ const CONFIG = {
          +     (e.note ? '<div class="enote">'+e.note+'</div>' : '')
          +   '</div>'
          + '</li>';
+  }).join('');
+
+  const cel = document.getElementById('celebrants');
+  cel.innerHTML =
+      '<div class="role">Officiating Priest'+(CONFIG.mass.priests.length>1?'s':'')+'</div>'
+    + CONFIG.mass.priests.map(function(n){ return '<div class="cname">'+n+'</div>'; }).join('')
+    + '<div class="role">Choir in Attendance</div><div class="cname">'+CONFIG.mass.choir+'</div>'
+    + '<div class="role">Organist</div><div class="cname">'+CONFIG.mass.organist+'</div>';
+
+  const mass = document.getElementById('mass-list');
+  mass.innerHTML = CONFIG.mass.order.map(function(m){
+    return '<li class="reveal">'+m+'</li>';
   }).join('');
 
   const photos = document.getElementById('photo-list');
